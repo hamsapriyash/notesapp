@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notes App</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .dragging {
+      opacity: 0.5;
+      background-color: #ffe8d4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome, {{ user.username }}</h1>
+
+    <!-- Note Input Form -->
+    <form method="post" action="{% url 'home' %}" class="note-form">
+      {% csrf_token %}
+      <textarea name="content" rows="3" class="note-input" placeholder="📝 Things to remember..."></textarea>
+      <button type="submit" class="note-btn">💾 Save Note</button>
+    </form>
+
+    <hr>
+
+    <!-- Notes List -->
+    <h2>Your Notes</h2>
+    <ul class="note-list" id="note-list">
+      {% for note in notes %}
+        <li class="note-item" draggable="true" data-id="{{ note.id }}">
+          <div class="note-card">
+            <span class="note-text">{{ note.content }}</span>
+            <form method="post" action="{% url 'delete_note' note.id %}" class="delete-form">
+              {% csrf_token %}
+              <button type="submit" class="delete-btn" title="Delete note" onclick="return confirm('Delete this note?')">🗑️</button>
+            </form>
+          </div>
+        </li>
+      {% empty %}
+        <li>No notes yet. Start writing!</li>
+      {% endfor %}
+    </ul>
+
+    <!-- Logout Button -->
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="logout-btn">🚪 Logout</button>
+    </form>
+  </div>
+
+  <script>
+    const list = document.getElementById("note-list");
+    let draggedItem = null;
+
+    // Set up draggable behavior
+    list.querySelectorAll("li").forEach(item => {
+      item.addEventListener("dragstart", (e) => {
+        draggedItem = item;
+        item.classList.add("dragging");
+      });
+
+      item.addEventListener("dragend", () => {
+        draggedItem = null;
+        item.classList.remove("dragging");
+      });
+
+      item.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        const dragging = document.querySelector(".dragging");
+        if (!dragging || dragging === item) return;
+
+        const bounding = item.getBoundingClientRect();
+        const offset = e.clientY - bounding.top;
+
+        // Insert above or below depending on mouse position
+        if (offset < bounding.height / 2) {
+          item.before(dragging);
+        } else {
+          item.after(dragging);
+        }
+      });
+
+      item.addEventListener("drop", (e) => {
+        e.preventDefault();
+        saveOrder();
+      });
+    });
+
+    function saveOrder() {
+      const ids = [...list.querySelectorAll("li")].map(li => li.dataset.id);
+      fetch("{% url 'save_order' %}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: JSON.stringify({ order: ids })
+      });
+    }
+  </script>
+</body>
+</html>

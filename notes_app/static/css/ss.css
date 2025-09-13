@@ -1,0 +1,92 @@
+/* Background with gradient */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Signup card */
+.signup-container {
+    background: white;
+    padding: 40px;               /* increased padding */
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    width: 450px;                /* increased width */
+    max-width: 90%;              /* responsive on smaller screens */
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.signup-container h1 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 26px;
+}
+
+/* Form fields */
+form p {
+    text-align: left;
+    margin: 15px 0;
+    font-size: 15px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px;              /* more padding for bigger fields */
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #f78ca0;
+    box-shadow: 0 0 8px rgba(247,140,160,0.4);
+}
+
+/* Submit button */
+.signup-btn {
+    background: linear-gradient(90deg, #f78ca0, #f9748f, #fd868c);
+    border: none;
+    color: white;
+    padding: 14px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.signup-btn:hover {
+    background: linear-gradient(90deg, #fd868c, #f9748f, #f78ca0);
+    transform: translateY(-2px);
+}
+
+/* Login link */
+.login-link {
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.login-link a {
+    color: #f9748f;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

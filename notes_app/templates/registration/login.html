@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/s1.css' %}">
+</head>
+<body>
+
+<div class="login-container">
+    <h1 class="title">🕒 Time to Note Down</h1>
+
+    <form method="post" class="login-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <p class="signup-text">Don’t have an account? <a href="/signup/">Sign Up</a></p>
+</div>
+
+</body>
+</html>
